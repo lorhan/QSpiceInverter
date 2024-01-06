@@ -4,6 +4,7 @@
 //
 //    dmc -mn -WD pll_v01.cpp kernel32.lib
 //    dmc -mn -WD pll_v01.cpp auxfile_01.cpp kernel32.lib
+//    dmc -mn -WD pll_v01.cpp auxfile_01.cpp transfer_function.cpp kernel32.lib
 
 #include "auxfile_01.h"
 
