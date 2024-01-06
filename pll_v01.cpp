@@ -1,12 +1,12 @@
-// Automatically generated C++ file on Sat Jan  6 01:01:02 2024
+// Automatically generated C++ file on Sat Jan  6 23:01:06 2024
 //
-// To build with Digital Mars C++ Compiler:
+// To build with Digital Mars C++ Compiler: 
 //
 //    dmc -mn -WD pll_v01.cpp kernel32.lib
 //    dmc -mn -WD pll_v01.cpp auxfile_01.cpp kernel32.lib
 //    dmc -mn -WD pll_v01.cpp auxfile_01.cpp transfer_function.cpp kernel32.lib
 
-#include "auxfile_01.h"
+
 
 union uData
 {
@@ -32,14 +32,31 @@ int __stdcall DllMain(void *module, unsigned int reason, void *reserved) { retur
 // #undef pin names lest they collide with names in any header file(s) you might include.
 #undef in
 #undef out
+#undef clk
 
 extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uData *data)
 {
    double  in  = data[0].d; // input
-   double &out = data[1].d; // output
+   int     clk = data[1].i; // input
+   double &out = data[2].d; // output
 
 
-   // Implement module evaluation code here:
+   static int clk_old = 0;
+   static double res_out = 0;
 
-   out = myfun01(in);
+
+   if(clk_old==0 && clk>0)
+   {
+      res_out = in+1;
+   }
+
+
+   clk_old = clk;
+
+   out = res_out;
+
+
+
+// Implement module evaluation code here:
+
 }
