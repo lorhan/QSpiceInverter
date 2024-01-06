@@ -4,5 +4,7 @@
 
 double myfun01(double xin)
 {
-    return xin*xin + 1;
+    static double x = 0;
+    x ++;
+    return x;
 }
