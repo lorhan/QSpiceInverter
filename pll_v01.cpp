@@ -3,6 +3,9 @@
 // To build with Digital Mars C++ Compiler:
 //
 //    dmc -mn -WD pll_v01.cpp kernel32.lib
+//    dmc -mn -WD pll_v01.cpp auxfile_01.cpp kernel32.lib
+
+#include "auxfile_01.h"
 
 union uData
 {
@@ -34,7 +37,8 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
    double  in  = data[0].d; // input
    double &out = data[1].d; // output
 
-   out = in*in;
+   // out = in*in;
+   out = myfun01(in);
 
 // Implement module evaluation code here:
 
