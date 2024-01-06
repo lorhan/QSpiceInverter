@@ -1,3 +1,5 @@
 *.qraw
 *.pfg
 *.dll
+*.map
+*.obj
