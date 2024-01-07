@@ -69,12 +69,6 @@ float tf_Hd(enum tf_enum_action action, float xnew, sogi_adaptive_params* adapt_
         /* Calculate output */
         y0 = (coefx[0]*x0 + coefx[1]*x1 + coefx[2]*x2) - (coefy[0]*y1+coefy[1]*y2);
 
-        // if(cnt++<10)
-        // {
-        //     printf("\n[%d] [%.4f,%.4f,%.4f]    [%.4f,%.4f,%.4f] ",cnt,x0,x1,x2,y0,y1,y2);
-
-        // }
-
         /* Add output to rby head */
         rby[idx_head_y] = y0;
 
@@ -220,4 +214,67 @@ void tf_SOGI(enum tf_enum_action action, float xnew, float f_adapt, float* resHd
 
     *resHd = tf_Hd(action, xnew, &adapt_params_Hd);
     *resHq = tf_Hq(action, xnew, &adapt_params_Hq);
+}
+
+
+
+
+
+
+float tf_PI(enum tf_enum_action action, float xnew, float Kp, float Ki)
+{
+    /* Declaration of the value to be returned */
+    float y0;
+
+    /* Order of both numerator and denominator is low enough 
+    to dismiss ring buffer. */
+    static float cx0 = 0; 
+    static float cx1 = 0; 
+    static float cy1 = 0; 
+
+    static float x1 = 0;
+    static float y1 = 0;
+
+
+    static int cnt = 0;
+    
+
+    if(action == RESET)
+    {
+        x1=0;
+        y1=0;
+    }
+    
+    else if(action == UPDATE_PARAMS)
+    {
+
+        const float Ts = 1.0/10000;
+        float g = Kp*(2.0*Ki + Ts)/(2.0*Ki);
+
+        cx0 = g;
+        cx1 = g*(Ts-2.0*Ki)/(2.0*Ki + Ts);
+        cy1 = -1.0;
+
+    }
+
+    else if(action == RUN_SAMPLE)
+    {
+
+        static int cnt = 0;
+        float x0;
+
+        /* Define x0,x1,x2 */
+        x0 = xnew;
+        /* Calculate output */
+        y0 = (cx0*x0 + cx1*x1) - (cy1*y1);
+
+
+        /* Update state */
+        x1 = x0;
+        y1 = y0;
+
+        cnt++;
+    }
+
+    return y0;
 }

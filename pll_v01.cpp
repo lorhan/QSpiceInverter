@@ -58,16 +58,25 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
       static int init = 0;
 
       static float phi = 0;
+      float vqref = 0;
+
       
       float resHq, resHd;
 
-      if(init++ == 0) {tf_SOGI(UPDATE_PARAMS, 0, 50, &resHd, &resHq);}
+      if(init++ == 0) 
+      {
+         tf_SOGI(UPDATE_PARAMS, 0, 50, &resHd, &resHq);
+         tf_PI(UPDATE_PARAMS,0,1,0.8);
+      }
       
       tf_SOGI(RUN_SAMPLE, in, 50, &resHd, &resHq);
 
       float vd, vq;
       ab_2_dq(resHq, resHd, phi, &vd, &vq);
 
+
+      float w = tf_PI(RUN_SAMPLE,vqref - vq,0,0) + 314.1592653589793;
+      
       res_out = resHq;
       res_hd = resHd;
       res_hq = resHq;

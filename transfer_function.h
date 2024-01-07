@@ -22,4 +22,7 @@ float tf_Hq(enum tf_enum_action action, float xnew, sogi_adaptive_params* adapt_
 
 void tf_SOGI(enum tf_enum_action action, float xnew, float f_new_adapt,float* resHd, float* resHq);
 
+float tf_PI(enum tf_enum_action action, float xnew, float Kp, float Ki);
+
+
 #endif
