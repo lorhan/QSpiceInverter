@@ -24,5 +24,7 @@ void tf_SOGI(enum tf_enum_action action, float xnew, float f_new_adapt,float* re
 
 float tf_PI(enum tf_enum_action action, float xnew, float Kp, float Ki);
 
+float tf_integral(enum tf_enum_action action, float x0);
+
 
 #endif

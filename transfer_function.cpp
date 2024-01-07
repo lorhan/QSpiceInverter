@@ -278,3 +278,44 @@ float tf_PI(enum tf_enum_action action, float xnew, float Kp, float Ki)
 
     return y0;
 }
+
+
+
+
+float tf_integral(enum tf_enum_action action, float x0)
+{
+    /* Declaration of the value to be returned */
+    float y0;
+
+    /* Declare coeficients for x and y */
+    static float cx0 = 3.125E-05; 
+    static float cx1 = 3.125E-05; 
+    static float cy1 = -1;
+    
+
+    /* Declaring/Defining 
+        - arrays for storing ring buffers rbx and rby 
+        - their associated data */
+    static float x1 = 0;
+    static float y1 = 0;
+
+
+    if(action == RUN_SAMPLE)
+    {
+        /* Calculate output */
+        y0 = (cx0*x0 + cx1*x1) - (cy1*y1);
+        
+        /* update rbx and rby head indexes for next iteration's data */
+        x1 = x0;
+        y1 = y0;
+        
+    }
+
+    if(action == RESET)
+    {
+       x1 = 0;
+       y1 = 0;
+    }
+
+    return y0;
+}
