@@ -188,7 +188,7 @@ void tf_SOGI(enum tf_enum_action action, float xnew, float f_adapt, float* resHd
 
     if(action == UPDATE_PARAMS)
     {
-        const float Ts = 1.0/16000.0;
+        const float Ts = 1.0/10000.0;
         const float k = 0.8;
         const float pi = 3.141592653589793;
         float w = 2.0*pi*f_adapt;

@@ -6,7 +6,7 @@
 //    dmc -mn -WD pll_v01.cpp auxfile_01.cpp kernel32.lib
 //    dmc -mn -WD pll_v01.cpp auxfile_01.cpp transfer_function.cpp kernel32.lib
 
-
+#include "transfer_function.h"
 
 union uData
 {
@@ -33,27 +33,45 @@ int __stdcall DllMain(void *module, unsigned int reason, void *reserved) { retur
 #undef in
 #undef out
 #undef clk
+#undef Hd
+#undef Hq
 
 extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uData *data)
 {
    double  in  = data[0].d; // input
    int     clk = data[1].i; // input
    double &out = data[2].d; // output
+   double &Hq = data[3].d; // output
+   double &Hd = data[4].d; // output
 
 
    static int clk_old = 0;
    static double res_out = 0;
+   static double res_hd = 0;
+   static double res_hq = 0;
 
 
    if(clk_old==0 && clk>0)
    {
-      res_out = in+1;
+      static int init = 0;
+      
+      float resHq, resHd;
+
+      if(init++ == 0) {tf_SOGI(UPDATE_PARAMS, 0, 50, &resHd, &resHq);}
+      
+      tf_SOGI(RUN_SAMPLE, in, 50, &resHd, &resHq);
+
+      res_out = resHq;
+      res_hd = resHd;
+      res_hq = resHq;
    }
 
 
    clk_old = clk;
 
    out = res_out;
+   Hd = res_hd;
+   Hq = res_hq;
 
 
 
