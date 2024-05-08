@@ -288,8 +288,8 @@ float tf_integral(enum tf_enum_action action, float x0)
     float y0;
 
     /* Declare coeficients for x and y */
-    static float cx0 = 3.125E-05; 
-    static float cx1 = 3.125E-05; 
+    static float cx0 = 0.5/F_CLK_HZ; 
+    static float cx1 = 0.5/F_CLK_HZ; 
     static float cy1 = -1;
     
 
