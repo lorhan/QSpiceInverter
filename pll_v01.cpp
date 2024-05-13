@@ -9,6 +9,7 @@
 
 #include "transfer_function.h"
 #include "trig_approx.h"
+#include "xin.h"
 
 union uData
 {
@@ -59,6 +60,7 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
    if(clk_old==0 && clk>0)
    {
       static int init = 0;
+      static int cnt = 0;
 
       static float phi = 0;
       float vqref = 0;
@@ -68,14 +70,15 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
 
       if(init++ == 0)
       {
-         tf_SOGI(UPDATE_PARAMS, 0, 50, &resHd, &resHq);
+         tf_SOGI(UPDATE_PARAMS, 0, 50.0, &resHd, &resHq);
          tf_PI(UPDATE_PARAMS,0,1,0.8);
       }
       
-      tf_SOGI(RUN_SAMPLE, in, 50, &resHd, &resHq);
+      tf_SOGI(RUN_SAMPLE, in, 0, &resHd, &resHq);
+      // tf_SOGI(RUN_SAMPLE, xin[cnt++], 0, &resHd, &resHq);
 
       float vd, vq;
-      ab_2_dq(resHq, resHd, phi, &vd, &vq);
+      ab_2_dq(resHq, resHd, phi, &vq, &vd);
 
 
       float w = tf_PI(RUN_SAMPLE,vqref - vq,0,0) + wff;

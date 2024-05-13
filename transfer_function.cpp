@@ -3,6 +3,8 @@
 #include "transfer_function.h"
 
 
+
+
 float tf_Hd(enum tf_enum_action action, float xnew, sogi_adaptive_params* adapt_params)
 {
     /* Declaration of the value to be returned */
@@ -87,7 +89,6 @@ float tf_Hd(enum tf_enum_action action, float xnew, sogi_adaptive_params* adapt_
 
     return y0;
 }
-
 
 
 float tf_Hq(enum tf_enum_action action, float xnew, sogi_adaptive_params* adapt_params)
@@ -182,7 +183,7 @@ void tf_SOGI(enum tf_enum_action action, float xnew, float f_adapt, float* resHd
 
     if(action == UPDATE_PARAMS)
     {
-        const float Ts = 1.0/10000.0;
+        const float Ts = 1.0/F_CLK_HZ;
         const float k = 0.8;
         const float pi = 3.141592653589793;
         float w = 2.0*pi*f_adapt;
@@ -248,7 +249,7 @@ float tf_PI(enum tf_enum_action action, float xnew, float Kp, float Ki)
     else if(action == UPDATE_PARAMS)
     {
 
-        const float Ts = 1.0/10000;
+        const float Ts = 1.0/F_CLK_HZ;
         float g = Kp*(2.0*Ki + Ts)/(2.0*Ki);
 
         cx0 = g;

@@ -65,13 +65,15 @@ extern "C" __declspec(dllexport) void npc_3lvl_x1(void **opaque, double t, union
 
    if(Uref > Utrineg)
    {
-      s2 = 5;
+      if(Uref-Utrineg > threshold_dead_time) s2 = 5;
+      else s2 = 0;
       s4 = 0;
    }
    else
    {
       s2 = 0;
-      s4 = 5;
+      if(Utrineg - Uref > threshold_dead_time) s4 = 5;
+      else s4 = 0;
    }
 
 

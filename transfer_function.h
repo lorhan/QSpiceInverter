@@ -2,7 +2,7 @@
 #ifndef TRANSFER_FUNCTION_H
 #define TRANSFER_FUNCTION_H
 
-#define F_CLK_HZ 10000
+#define F_CLK_HZ 16000
 typedef struct sogi_adaptive_params_struct
 {
     float coefx0;
