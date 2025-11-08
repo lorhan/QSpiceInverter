@@ -53,12 +53,12 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
    static double res_hd = 0;
    static double res_hq = 0;
 
-   float wff = 2*3.1415*50;
    const float TWO_PI = 2*3.141592653589793;
 
 
    if(clk_old==0 && clk>0)
    {
+      const float wff = 2*3.1415*50;
       static int init = 0;
       static int cnt = 0;
 
@@ -78,7 +78,7 @@ extern "C" __declspec(dllexport) void pll_v01(void **opaque, double t, union uDa
       // tf_SOGI(RUN_SAMPLE, xin[cnt++], 0, &resHd, &resHq);
 
       float vd, vq;
-      ab_2_dq(resHq, resHd, phi, &vq, &vd);
+      ab_2_dq(resHq, resHd, phi, &vd, &vq);
 
 
       float w = tf_PI(RUN_SAMPLE,vqref - vq,0,0) + wff;
